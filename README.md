@@ -12,28 +12,22 @@ A one-page site served by nginx in a small Docker container.
 3. To change the photo later, replace `site/photo.jpg` with a new image of the same name (or update the
    `src="photo.jpg"` in `index.html` if you use a different filename or format, like `.png`).
 
-## Run it (single platform, e.g. just testing locally)
+## Run it locally (for testing)
 
 ```
 docker build -t personal-site .
 docker run -d --name personal-site -p 8080:8080 personal-site
 ```
 
-Then open http://localhost:8080.
-
-Or with Docker Compose:
-
-```
-docker compose up -d --build
-```
-
-## Update it
-
-After changing anything in `site/` — including swapping the photo or résumé — rebuild and restart:
+Then open http://localhost:8080. After changing anything in `site/` — including swapping the photo
+or résumé — remove the old container and run both commands again:
 
 ```
-docker compose up -d --build
+docker rm -f personal-site
 ```
+
+`docker-compose.yml` is for the server, not local testing: it pulls the published image from
+Docker Hub instead of building from this folder.
 
 ## Building for multiple CPU architectures (e.g. Apple Silicon + x86 servers)
 
@@ -61,8 +55,12 @@ to the Dockerfile are needed — this site has no architecture-specific dependen
 
 4. **Build for both platforms and push in one command:**
    ```
-   docker buildx build --platform linux/amd64,linux/arm64 -t YOUR_USERNAME/personal-site:latest --push .
+   docker buildx build --builder multiplat --platform linux/amd64,linux/arm64 -t wavedalpaca/personal-site:latest --push .
    ```
+   `--builder multiplat` matters: Docker Desktop's default builder (`desktop-linux`) can't do
+   multi-platform builds and fails with "Multi-platform build is not supported for the docker
+   driver". Naming the builder works even if Docker Desktop switches its default back.
+
    The trailing `.` (the build context, meaning "this folder") is required — leaving it off is what
    causes the `requires 1 argument` error. Run this from inside the `personal-site` folder, where the
    `Dockerfile` lives.
@@ -74,19 +72,18 @@ to the Dockerfile are needed — this site has no architecture-specific dependen
    docker buildx build --platform linux/amd64 -t personal-site:amd64 --load .
    ```
 
-5. **Run it anywhere:**
-   ```
-   docker pull YOUR_USERNAME/personal-site:latest
-   docker run -d -p 8080:8080 YOUR_USERNAME/personal-site:latest
-   ```
-   Docker automatically pulls the layer that matches whatever machine you run this on.
+5. **Deploy it** on the server — see the Cloudflare Tunnel section below for first-time setup and
+   for updating.
 
 ## Put it online with a domain, via Cloudflare Tunnel
 
-`docker-compose.yml` already includes a `cloudflared` service. It makes an outbound-only
-connection from your server to Cloudflare, so your site gets a real domain and free HTTPS
-without opening any ports on your server's firewall. This needs to run somewhere with internet
-access — a VPS, home server, Raspberry Pi, etc. (not this sandbox).
+`docker-compose.yml` runs two containers on the server: `site` (this website, pulled from
+Docker Hub as `wavedalpaca/personal-site:latest`) and `cloudflared`. Cloudflared makes an
+outbound-only connection from your server to Cloudflare, so your site gets a real domain and free
+HTTPS without opening any ports on your server's firewall. This needs to run somewhere with
+internet access — a VPS, home server, Raspberry Pi, etc.
+
+### First-time setup
 
 1. **Point your domain at Cloudflare**, if it isn't already (Cloudflare dashboard > your domain >
    Overview > follow the nameserver instructions).
@@ -96,31 +93,68 @@ access — a VPS, home server, Raspberry Pi, etc. (not this sandbox).
 
 3. **Set the public hostname**, still in that tunnel's setup: enter your subdomain (e.g.
    `site.yourdomain.com`), service type **HTTP**, and service address **`site:8080`** — `site` is
-   the name of the container in `docker-compose.yml`, and Docker resolves it automatically since
+   the name of the service in `docker-compose.yml`, and Docker resolves it automatically since
    both containers share the `internal` network. This step also creates the DNS record for you —
    no manual entry needed.
 
-4. **Copy the tunnel token** shown on the same page, then on your server:
+4. **Install Docker Compose on the server**, if `docker compose version` fails. On Debian/Ubuntu
+   with Docker's official packages:
    ```
-   cp .env.example .env
+   sudo apt-get update && sudo apt-get install docker-compose-plugin
    ```
-   and paste the token in as `TUNNEL_TOKEN=...` in `.env`. Keep this file private — anyone with the
-   token can route traffic through your tunnel. It's already excluded from the Docker build via
-   `.dockerignore`.
 
-5. **Start everything:**
+5. **Copy the compose file to the server** — only `docker-compose.yml` is needed, not the rest of
+   this repo. For example, from your Mac:
    ```
-   docker compose up -d --build
+   ssh you@your-server 'mkdir -p ~/personal-site'
+   scp docker-compose.yml you@your-server:~/personal-site/
+   ```
+
+6. **Add the tunnel token.** Copy the token shown in the tunnel's setup page, and on the server
+   create `~/personal-site/.env` containing:
+   ```
+   TUNNEL_TOKEN=paste-your-token-here
+   ```
+   Keep this file private — anyone with the token can route traffic through your tunnel. Don't
+   commit it; it's excluded from git and from the Docker build.
+
+7. **Remove any containers you started by hand** with `docker run` (check with `docker ps`), so you
+   don't end up with two site containers and two tunnel connectors:
+   ```
+   docker stop site cloudflared && docker rm site cloudflared
+   ```
+
+8. **Start everything:**
+   ```
+   cd ~/personal-site
+   docker compose up -d
    ```
    In the Cloudflare dashboard, the tunnel should switch to "Healthy" within a few seconds.
 
-6. **Visit `https://site.yourdomain.com`.** It should load your site with a valid certificate,
+9. **Visit `https://site.yourdomain.com`.** It should load your site with a valid certificate,
    issued and renewed automatically by Cloudflare.
 
-Because the `site` service no longer publishes a port to the host (only `cloudflared` can reach it,
-over the internal Docker network), nothing here needs port 80 or 443 open, and http://localhost:8080
-from the "Run it" section above will stop working once you remove that port mapping — that's expected
-once cloudflared is the only way in.
+The `site` service publishes no port to the host (only `cloudflared` can reach it, over the
+internal Docker network), so nothing here needs port 80 or 443 open.
+
+### Updating the site
+
+1. **On your Mac**, from this folder, build and push:
+   ```
+   docker buildx build --builder multiplat --platform linux/amd64,linux/arm64 -t wavedalpaca/personal-site:latest --push .
+   ```
+2. **On the server**, in `~/personal-site`:
+   ```
+   docker compose pull && docker compose up -d
+   ```
+   This also updates cloudflared to its latest image. Only containers whose image changed are
+   restarted. Run `docker image prune` afterwards to delete old images.
+
+If the browser still shows the old version, hard-refresh (Cmd+Shift+R), or purge Cloudflare's
+cache: your domain > Caching > Configuration > Purge Everything.
+
+If you change `docker-compose.yml` itself, copy it to the server again (step 5) before running
+the commands above.
 
 ### Alternative: your own reverse proxy
 
