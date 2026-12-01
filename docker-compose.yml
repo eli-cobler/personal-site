@@ -1,6 +1,7 @@
 services:
   site:
-    build: .
+    # Built and pushed from a Mac with buildx (see README), then pulled here.
+    image: wavedalpaca/personal-site:latest
     # No "ports:" mapping needed — only cloudflared talks to this container,
     # over the internal Docker network below. Nothing is exposed on the host.
     restart: unless-stopped
