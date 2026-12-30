@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Privacy Policy · DotDot</title>
+<meta name="description" content="How the DotDot habit tracker handles your data.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Privacy Policy · DotDot">
+<meta property="og:description" content="How the DotDot habit tracker handles your data.">
+<link rel="icon" type="image/png" href="dotdot-icon.png">
+<link rel="apple-touch-icon" href="dotdot-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #EEF0F4;
+    --ink: #101216;
+    --muted: #5B6472;
+    --hl: rgba(16, 18, 22, 0.08);
+    --hover: rgba(16, 18, 22, 0.08);
+    --glass-bg: rgba(255, 255, 255, 0.38);
+    --glass-border: rgba(255, 255, 255, 0.55);
+    --glass-shadow: rgba(30, 40, 60, 0.16);
+    --glow-a: #C9B6FF;
+    --glow-b: #AFE0F0;
+    --glow-c: #FFD3C2;
+    --font: "Manrope", "Helvetica Neue", Arial, sans-serif;
+    box-sizing: border-box;
+    padding-top: env(safe-area-inset-top, 0px);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #101114;
+      --ink: #F1F2F4;
+      --muted: #9AA1AC;
+      --hl: rgba(241, 242, 244, 0.1);
+      --hover: rgba(241, 242, 244, 0.1);
+      --glass-bg: rgba(255, 255, 255, 0.07);
+      --glass-border: rgba(255, 255, 255, 0.16);
+      --glass-shadow: rgba(0, 0, 0, 0.45);
+      --glow-a: #5B4A99;
+      --glow-b: #2E5A66;
+      --glow-c: #7A4A3C;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #101114;
+    --ink: #F1F2F4;
+    --muted: #9AA1AC;
+    --hl: rgba(241, 242, 244, 0.1);
+    --hover: rgba(241, 242, 244, 0.1);
+    --glass-bg: rgba(255, 255, 255, 0.07);
+    --glass-border: rgba(255, 255, 255, 0.16);
+    --glass-shadow: rgba(0, 0, 0, 0.45);
+    --glow-a: #5B4A99;
+    --glow-b: #2E5A66;
+    --glow-c: #7A4A3C;
+  }
+
+  *, *::before, *::after { box-sizing: inherit; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    min-height: 100vh;
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font);
+    font-weight: 500;
+    line-height: 1.6;
+    position: relative;
+    overflow-x: hidden;
+  }
+
+  .glow {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    overflow: hidden;
+    pointer-events: none;
+  }
+  .glow span {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(60px);
+    opacity: 0.55;
+  }
+  .glow span:nth-child(1) {
+    width: 26rem; height: 26rem;
+    background: var(--glow-a);
+    top: -8rem; left: -6rem;
+  }
+  .glow span:nth-child(2) {
+    width: 22rem; height: 22rem;
+    background: var(--glow-b);
+    bottom: -9rem; right: -5rem;
+  }
+  .glow span:nth-child(3) {
+    width: 18rem; height: 18rem;
+    background: var(--glow-c);
+    top: 45%; left: 60%;
+    transform: translate(-50%, -50%);
+    opacity: 0.35;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) .glow span { opacity: 0.28; }
+    :root:not([data-theme="light"]) .glow span:nth-child(3) { opacity: 0.18; }
+  }
+  :root[data-theme="dark"] .glow span { opacity: 0.28; }
+  :root[data-theme="dark"] .glow span:nth-child(3) { opacity: 0.18; }
+
+  main { width: 100%; max-width: 50rem; margin: 0 auto; padding: 2rem 1.25rem 3rem; position: relative; z-index: 1; }
+
+  .card {
+    padding: clamp(1.75rem, 5vw, 3.25rem) clamp(1.5rem, 6vw, 3.75rem);
+    border-radius: 2rem;
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    box-shadow:
+      0 1px 0 0 rgba(255, 255, 255, 0.5) inset,
+      0 8px 32px var(--glass-shadow);
+    backdrop-filter: blur(22px) saturate(160%);
+    -webkit-backdrop-filter: blur(22px) saturate(160%);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) .card {
+      box-shadow: 0 1px 0 0 rgba(255, 255, 255, 0.06) inset, 0 8px 32px var(--glass-shadow);
+    }
+  }
+  :root[data-theme="dark"] .card {
+    box-shadow: 0 1px 0 0 rgba(255, 255, 255, 0.06) inset, 0 8px 32px var(--glass-shadow);
+  }
+
+  .topbar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.25rem; }
+
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.6rem 1.1rem;
+    border-radius: 999px;
+    color: var(--ink);
+    text-decoration: none;
+    font-size: 0.95rem;
+    -webkit-backdrop-filter: blur(0px);
+    backdrop-filter: blur(0px);
+    transition: background-color 0.2s ease, backdrop-filter 0.2s ease;
+  }
+  .pill:hover {
+    background: var(--hover);
+    backdrop-filter: blur(12px) saturate(160%);
+    -webkit-backdrop-filter: blur(12px) saturate(160%);
+  }
+  .pill.solid { border: 1px solid var(--glass-border); background: var(--glass-bg); }
+  .pill.solid:hover { background: var(--hover); }
+  .pill svg { width: 1.2rem; height: 1.2rem; display: block; flex: none; }
+
+  header { text-align: center; }
+  h1 {
+    font-weight: 300;
+    font-size: clamp(2.5rem, 8vw, 4.25rem);
+    line-height: 1;
+    letter-spacing: -0.045em;
+    margin: 0 0 1rem;
+  }
+  .summary { max-width: 36rem; margin: 0 auto; color: var(--muted); }
+
+  .rule { width: 3rem; height: 2px; background: var(--ink); margin: 2.25rem auto; }
+
+  section + section { margin-top: 2.5rem; }
+  h2 {
+    font-weight: 500;
+    font-size: 0.8rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin: 0 0 1.25rem;
+  }
+  h3 { font-weight: 500; font-size: 1.1rem; margin: 0 0 0.25rem; letter-spacing: -0.01em; }
+  p { margin: 0; font-weight: 300; }
+
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: 1.75rem 2rem; }
+
+  .why { margin: 0; padding-left: 1.2rem; font-weight: 300; }
+  .why li + li { margin-top: 0.5rem; }
+
+  details { border-top: 1px solid var(--hl); padding: 0.9rem 0; }
+  details:last-child { border-bottom: 1px solid var(--hl); }
+  summary { cursor: pointer; font-weight: 500; }
+  details p { margin-top: 0.6rem; color: var(--muted); }
+
+  .cta { text-align: center; margin-top: 3rem; }
+  .cta h2 { margin-bottom: 0.5rem; }
+  .cta p { color: var(--muted); margin-bottom: 1.5rem; }
+
+  :focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+
+  @media (prefers-reduced-motion: reduce) { .pill { transition: none; } }
+
+  .icon { display: block; width: 5.5rem; height: 5.5rem; margin: 0 auto 1.5rem; border-radius: 22.5%; }
+  .updated { margin-top: 1rem; color: var(--muted); font-size: 0.9rem; }
+  p + p, p + .why, .why + p { margin-top: 0.9rem; }
+  strong { font-weight: 500; }
+  article a:not(.pill) { color: inherit; text-underline-offset: 0.2em; }
+
+  /* Longer reading than the other pages, so headings are full size. */
+  section h2 { font-size: 1.3rem; letter-spacing: -0.01em; text-transform: none; color: var(--ink); margin-bottom: 0.6rem; }
+</style>
+</head>
+<body>
+<div class="glow" aria-hidden="true"><span></span><span></span><span></span></div>
+<main>
+  <div class="topbar">
+    <a class="pill" href="/">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M15 5l-7 7 7 7"/>
+      </svg>
+      Home
+    </a>
+    <a class="pill solid" href="/dotdot-support">DotDot support</a>
+  </div>
+
+  <article class="card">
+    <header>
+      <img class="icon" src="dotdot-icon.png" alt="DotDot app icon" width="88" height="88">
+      <h1>Privacy Policy</h1>
+      <p class="summary">This policy covers DotDot, a habit tracker for iPhone and iPad.</p>
+      <p class="updated">Last updated December 30, 2026</p>
+    </header>
+
+    <div class="rule"></div>
+
+    <section>
+      <h2>The short version</h2>
+      <ul class="why">
+        <li>I don't collect any data through DotDot. There's no account, no ads, no analytics, and no tracking.</li>
+        <li>Your habits, history, and notes are stored on your device.</li>
+        <li>If you choose to connect an outside AI service to the assistant, your question and some of your habit data go to that service. This is off unless you set it up.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>What DotDot stores on your device</h2>
+      <ul class="why">
+        <li><strong>Your habits:</strong> names, descriptions, icons, colors, goals, reminder times, check-offs, and notes. DotDot's widgets read the same data.</li>
+        <li><strong>Your settings:</strong> such as your chosen view and which AI the assistant uses.</li>
+        <li><strong>API keys,</strong> if you add any for the assistant. These are kept in the iOS Keychain.</li>
+      </ul>
+      <p>I can't see any of this. If you back up your device with iCloud or a computer, your DotDot data may be part of that backup, which is handled by Apple and your own settings.</p>
+    </section>
+
+    <section>
+      <h2>The assistant</h2>
+      <p>The assistant is optional, and you pick which AI answers. The choice applies both in the app and when you use “Ask DotDot” with Siri or Shortcuts.</p>
+      <p><strong>Apple Intelligence (the default)</strong> runs on your device. <strong>Apple Private Cloud</strong> sends your request to Apple's Private Cloud Compute, which Apple says doesn't store your data or make it available to Apple.</p>
+      <p><strong>Claude, or another service you add,</strong> is run by another company or, if you point DotDot at your own server, by you. DotDot asks your permission before it first sends anything to one of these. After you allow it, each question you ask sends that service:</p>
+      <ul class="why">
+        <li>your messages in the current conversation</li>
+        <li>the current date and time</li>
+        <li>the names of all your habits, with that day's progress and current streaks</li>
+        <li>a habit's daily check-off history, up to a year, and the date you started it, if the AI looks them up to answer you</li>
+        <li>your API key for that service, so it accepts the request</li>
+      </ul>
+      <p>Your notes and habit descriptions aren't sent. Requests go straight from your device to the service, never through me, and the service can see your IP address as with any internet connection. DotDot doesn't save the conversation after you close it, but the service may keep its own copy under its privacy policy:</p>
+      <ul class="why">
+        <li><a href="https://www.anthropic.com/legal/privacy">Anthropic (Claude)</a></li>
+        <li><a href="https://openai.com/policies/privacy-policy/">OpenAI</a></li>
+        <li><a href="https://policies.google.com/privacy">Google (Gemini)</a></li>
+        <li><a href="https://openrouter.ai/privacy">OpenRouter</a>, which passes requests on to other AI companies</li>
+        <li><a href="https://groq.com/privacy-policy">Groq</a></li>
+        <li><a href="https://legal.mistral.ai/terms/privacy-policy/">Mistral</a></li>
+      </ul>
+      <p>To stop sharing, switch the assistant back to Apple Intelligence.</p>
+    </section>
+
+    <section>
+      <h2>Notifications, Siri, and files</h2>
+      <p><strong>Reminders</strong> are scheduled on your device, and only if you allow notifications. They show the habit's name, which may be visible on your Lock Screen.</p>
+      <p><strong>Siri and Shortcuts</strong> can use your habit names and progress to answer you. Apple handles Siri requests under <a href="https://www.apple.com/legal/privacy/">its privacy policy</a>.</p>
+      <p><strong>CSV import</strong> reads only the file you choose, on your device.</p>
+    </section>
+
+    <section>
+      <h2>What I might receive</h2>
+      <p><strong>If you email me,</strong> I get your email address and whatever you include. I use it only to help you, and you can ask me to delete it.</p>
+      <p><strong>If you share analytics with app developers</strong> in your iOS settings, Apple may give me crash reports and usage statistics that don't identify you.</p>
+      <p>I don't sell or share any of this.</p>
+    </section>
+
+    <section>
+      <h2>Deleting your data</h2>
+      <p>Deleting a habit in DotDot also deletes its history and notes. Deleting the app removes all your habits and settings from the device. Copies in your device backups last until those backups are replaced or deleted.</p>
+      <p>iOS can keep saved API keys after an app is deleted, so remove them in Assistant Settings first. To delete data an AI service has kept, contact that service.</p>
+    </section>
+
+    <section>
+      <h2>Children</h2>
+      <p>DotDot isn't directed at children, and I don't knowingly collect information from them. Outside AI services have their own age requirements.</p>
+    </section>
+
+    <section>
+      <h2>This website</h2>
+      <p>This site doesn't use analytics or ads. It's delivered through <a href="https://www.cloudflare.com/privacypolicy/">Cloudflare</a> and loads its font from <a href="https://policies.google.com/privacy">Google Fonts</a>, so both receive basic connection details such as your IP address.</p>
+    </section>
+
+    <section>
+      <h2>Changes and contact</h2>
+      <p>If this policy changes, I'll update this page and the date at the top. Questions are welcome at <a href="mailto:ecobler11@gmail.com?subject=DotDot%20privacy">ecobler11@gmail.com</a>.</p>
+      <p>DotDot is made by Eli Cobler.</p>
+    </section>
+  </article>
+</main>
+</body>
+</html>

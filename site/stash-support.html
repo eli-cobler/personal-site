@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Stash Support · Eli Cobler</title>
+<meta name="description" content="Help with Stash, the breast milk tracker: logging, storage limits, reminders, backups, and how to get in touch.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Stash Support">
+<meta property="og:description" content="Help with Stash, the breast milk tracker: logging, storage limits, reminders, backups, and how to get in touch.">
+<link rel="icon" type="image/png" href="stash-icon.png">
+<link rel="apple-touch-icon" href="stash-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #EEF0F4;
+    --ink: #101216;
+    --muted: #5B6472;
+    --hl: rgba(16, 18, 22, 0.08);
+    --hover: rgba(16, 18, 22, 0.08);
+    --glass-bg: rgba(255, 255, 255, 0.38);
+    --glass-border: rgba(255, 255, 255, 0.55);
+    --glass-shadow: rgba(30, 40, 60, 0.16);
+    --glow-a: #C9B6FF;
+    --glow-b: #AFE0F0;
+    --glow-c: #FFD3C2;
+    --font: "Manrope", "Helvetica Neue", Arial, sans-serif;
+    box-sizing: border-box;
+    padding-top: env(safe-area-inset-top, 0px);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #101114;
+      --ink: #F1F2F4;
+      --muted: #9AA1AC;
+      --hl: rgba(241, 242, 244, 0.1);
+      --hover: rgba(241, 242, 244, 0.1);
+      --glass-bg: rgba(255, 255, 255, 0.07);
+      --glass-border: rgba(255, 255, 255, 0.16);
+      --glass-shadow: rgba(0, 0, 0, 0.45);
+      --glow-a: #5B4A99;
+      --glow-b: #2E5A66;
+      --glow-c: #7A4A3C;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #101114;
+    --ink: #F1F2F4;
+    --muted: #9AA1AC;
+    --hl: rgba(241, 242, 244, 0.1);
+    --hover: rgba(241, 242, 244, 0.1);
+    --glass-bg: rgba(255, 255, 255, 0.07);
+    --glass-border: rgba(255, 255, 255, 0.16);
+    --glass-shadow: rgba(0, 0, 0, 0.45);
+    --glow-a: #5B4A99;
+    --glow-b: #2E5A66;
+    --glow-c: #7A4A3C;
+  }
+
+  *, *::before, *::after { box-sizing: inherit; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    min-height: 100vh;
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font);
+    font-weight: 500;
+    line-height: 1.6;
+    position: relative;
+    overflow-x: hidden;
+  }
+
+  .glow {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    overflow: hidden;
+    pointer-events: none;
+  }
+  .glow span {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(60px);
+    opacity: 0.55;
+  }
+  .glow span:nth-child(1) {
+    width: 26rem; height: 26rem;
+    background: var(--glow-a);
+    top: -8rem; left: -6rem;
+  }
+  .glow span:nth-child(2) {
+    width: 22rem; height: 22rem;
+    background: var(--glow-b);
+    bottom: -9rem; right: -5rem;
+  }
+  .glow span:nth-child(3) {
+    width: 18rem; height: 18rem;
+    background: var(--glow-c);
+    top: 45%; left: 60%;
+    transform: translate(-50%, -50%);
+    opacity: 0.35;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) .glow span { opacity: 0.28; }
+    :root:not([data-theme="light"]) .glow span:nth-child(3) { opacity: 0.18; }
+  }
+  :root[data-theme="dark"] .glow span { opacity: 0.28; }
+  :root[data-theme="dark"] .glow span:nth-child(3) { opacity: 0.18; }
+
+  main { width: 100%; max-width: 50rem; margin: 0 auto; padding: 2rem 1.25rem 3rem; position: relative; z-index: 1; }
+
+  .card {
+    padding: clamp(1.75rem, 5vw, 3.25rem) clamp(1.5rem, 6vw, 3.75rem);
+    border-radius: 2rem;
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    box-shadow:
+      0 1px 0 0 rgba(255, 255, 255, 0.5) inset,
+      0 8px 32px var(--glass-shadow);
+    backdrop-filter: blur(22px) saturate(160%);
+    -webkit-backdrop-filter: blur(22px) saturate(160%);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) .card {
+      box-shadow: 0 1px 0 0 rgba(255, 255, 255, 0.06) inset, 0 8px 32px var(--glass-shadow);
+    }
+  }
+  :root[data-theme="dark"] .card {
+    box-shadow: 0 1px 0 0 rgba(255, 255, 255, 0.06) inset, 0 8px 32px var(--glass-shadow);
+  }
+
+  .topbar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.25rem; }
+
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.6rem 1.1rem;
+    border-radius: 999px;
+    color: var(--ink);
+    text-decoration: none;
+    font-size: 0.95rem;
+    -webkit-backdrop-filter: blur(0px);
+    backdrop-filter: blur(0px);
+    transition: background-color 0.2s ease, backdrop-filter 0.2s ease;
+  }
+  .pill:hover {
+    background: var(--hover);
+    backdrop-filter: blur(12px) saturate(160%);
+    -webkit-backdrop-filter: blur(12px) saturate(160%);
+  }
+  .pill.solid { border: 1px solid var(--glass-border); background: var(--glass-bg); }
+  .pill.solid:hover { background: var(--hover); }
+  .pill svg { width: 1.2rem; height: 1.2rem; display: block; flex: none; }
+
+  header { text-align: center; }
+  h1 {
+    font-weight: 300;
+    font-size: clamp(2.5rem, 8vw, 4.25rem);
+    line-height: 1;
+    letter-spacing: -0.045em;
+    margin: 0 0 1rem;
+  }
+  .summary { max-width: 36rem; margin: 0 auto; color: var(--muted); }
+
+  .badges { list-style: none; margin: 1.5rem 0 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.5rem; }
+  .badges li {
+    padding: 0.35rem 0.85rem;
+    border-radius: 999px;
+    background: var(--hl);
+    font-size: 0.9rem;
+  }
+
+  .rule { width: 3rem; height: 2px; background: var(--ink); margin: 2.25rem auto; }
+
+  section + section { margin-top: 2.5rem; }
+  h2 {
+    font-weight: 500;
+    font-size: 0.8rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin: 0 0 1.25rem;
+  }
+  h3 { font-weight: 500; font-size: 1.1rem; margin: 0 0 0.25rem; letter-spacing: -0.01em; }
+  p { margin: 0; font-weight: 300; }
+
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: 1.75rem 2rem; }
+
+  .steps { list-style: none; margin: 0; padding: 0; counter-reset: step; }
+  .steps li { counter-increment: step; position: relative; padding-left: 2.75rem; }
+  .steps li + li { margin-top: 1.5rem; }
+  .steps li::before {
+    content: counter(step);
+    position: absolute;
+    left: 0; top: 0;
+    width: 1.9rem; height: 1.9rem;
+    border-radius: 50%;
+    background: var(--hl);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.9rem;
+  }
+
+  .intro { color: var(--muted); margin-bottom: 1.5rem; }
+  .grid + .why { margin-top: 1.5rem; }
+
+  .why { margin: 0; padding-left: 1.2rem; font-weight: 300; }
+  .why li + li { margin-top: 0.5rem; }
+
+  details { border-top: 1px solid var(--hl); padding: 0.9rem 0; }
+  details:last-child { border-bottom: 1px solid var(--hl); }
+  summary { cursor: pointer; font-weight: 500; }
+  details p { margin-top: 0.6rem; color: var(--muted); }
+
+  .cta { text-align: center; margin-top: 3rem; }
+  .cta h2 { margin-bottom: 0.5rem; }
+  .cta p { color: var(--muted); margin-bottom: 1.5rem; }
+
+  :focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+
+  @media (prefers-reduced-motion: reduce) { .pill { transition: none; } }
+
+  /* Stash pages */
+  .app-icon { width: 5.5rem; height: 5.5rem; border-radius: 22.5%; display: block; margin: 0 auto 1.5rem; box-shadow: 0 6px 20px var(--glass-shadow); }
+  h1 { font-size: clamp(2.25rem, 7vw, 3.5rem); }
+  .updated { color: var(--muted); font-size: 0.9rem; margin-top: 1rem; }
+  section p + p, section p + ul, section ul + p, section p + h3, section ul + h3 { margin-top: 1rem; }
+  section ul { margin: 0; padding-left: 1.2rem; font-weight: 300; }
+  section li + li { margin-top: 0.5rem; }
+  strong { font-weight: 500; }
+  article a:not(.pill) { color: inherit; text-underline-offset: 0.2em; }
+  .short { background: var(--hl); border-radius: 1.25rem; padding: 1.25rem 1.5rem; }
+  .short h2 { margin-bottom: 0.75rem; }
+  details ul, details ol { margin: 0.6rem 0 0; padding-left: 1.2rem; color: var(--muted); font-weight: 300; }
+  details p + p { margin-top: 0.6rem; }
+</style>
+</head>
+<body>
+<div class="glow" aria-hidden="true"><span></span><span></span><span></span></div>
+<main>
+  <div class="topbar">
+    <a class="pill" href="/">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M15 5l-7 7 7 7"/>
+      </svg>
+      Home
+    </a>
+    <a class="pill solid" href="/stash-privacy">Privacy</a>
+  </div>
+
+  <article class="card">
+    <header>
+      <img class="app-icon" src="stash-icon.png" alt="" width="88" height="88">
+      <h1>Stash Support</h1>
+      <p class="summary">Answers to common questions about Stash, the breast milk tracker. If yours isn't here, email me and I'll help.</p>
+      <p style="margin-top: 1.5rem"><a class="pill solid" href="mailto:ecobler11@gmail.com?subject=Stash%20support">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <rect x="3" y="5" width="18" height="14" rx="2.5"/>
+        <path d="M3.5 7.5 12 13.5l8.5-6"/>
+      </svg>
+        ecobler11@gmail.com
+      </a></p>
+    </header>
+
+    <div class="rule"></div>
+
+    <section>
+      <h2>Logging and storage</h2>
+      <details>
+        <summary>How do I log milk?</summary>
+        <p>On the Overview tab, tap <strong>Log Pumping</strong> to add milk or <strong>Log Used</strong> when milk is fed or thrown out. You can also use the Timer tab and tap <strong>Finish &amp; Log</strong> when you're done.</p>
+      </details>
+      <details>
+        <summary>Which milk does Stash use first?</summary>
+        <p>Milk you log as fed comes out of the batches that expire soonest, and expired batches are skipped. Milk you log as discarded comes out of expired batches first.</p>
+      </details>
+      <details>
+        <summary>How do I move milk to the freezer or mark it thawed?</summary>
+        <p>On the Storage tab, swipe right on a batch to move it. Swipe left to discard it.</p>
+      </details>
+      <details>
+        <summary>How do I fix or delete an entry?</summary>
+        <p>On the History tab, tap an entry to edit it, or swipe left to delete it. Deleting a used-milk entry puts that milk back in your stash.</p>
+      </details>
+      <details>
+        <summary>How does Stash decide when milk expires?</summary>
+        <p>It starts with the CDC's guidelines for healthy, full-term babies: 4 hours at room temperature, 4 days in the fridge, 6 months in the freezer, and 24 hours once thawed. You can shorten these limits with the hourglass button on the Storage tab, but not lengthen them.</p>
+        <p>See the <a href="https://www.cdc.gov/breastfeeding/breast-milk-preparation-and-storage/handling-breastmilk.html">CDC's breast milk storage page</a> for details. Babies who are premature or in the hospital may need stricter limits, so check with your care team.</p>
+      </details>
+      <details>
+        <summary>Can I track left and right separately?</summary>
+        <p>Yes. On the Overview tab, open the <strong>More</strong> menu (•••) and turn on <strong>Track Each Side</strong>.</p>
+      </details>
+    </section>
+
+    <section>
+      <h2>Reminders and widgets</h2>
+      <details>
+        <summary>I'm not getting reminders</summary>
+        <ul>
+          <li>In your device's Settings, make sure notifications are allowed for Stash, and that a Focus isn't silencing them.</li>
+          <li>Pump reminders are off until you turn them on with the bell button on the Timer tab. Check your quiet hours there too.</li>
+          <li>Expiry and put-away reminders are under the bell button on the Storage tab.</li>
+          <li>Open Stash now and then. iOS limits how many reminders an app can schedule ahead, and opening the app adds more.</li>
+        </ul>
+      </details>
+      <details>
+        <summary>My timer goal didn't make a sound</summary>
+        <p>Allow Alarms for Stash in your device's Settings. With that on, the goal alarm sounds even when your phone is on silent. Without it, you get an ordinary notification.</p>
+      </details>
+      <details>
+        <summary>How do I turn off the Lock Screen countdowns?</summary>
+        <p>On the Storage tab, tap the bell button and turn off <strong>Lock Screen Countdown</strong>. There's one switch for milk at room temperature and another for milk that's about to expire.</p>
+      </details>
+      <details>
+        <summary>How do I add the widget?</summary>
+        <p>Touch and hold an empty spot on your Home Screen, tap <strong>Edit</strong>, then <strong>Add Widget</strong>, and search for Stash.</p>
+      </details>
+    </section>
+
+    <section>
+      <h2>Backups and moving data</h2>
+      <details>
+        <summary>How do I back up my data or move to a new phone?</summary>
+        <ol>
+          <li>On the Overview tab, open the <strong>More</strong> menu (•••) and choose <strong>Backup &amp; Restore</strong>.</li>
+          <li>Tap <strong>Export Data</strong> and save the file somewhere safe, such as iCloud Drive.</li>
+          <li>On the new phone, open the same screen and tap <strong>Import Data</strong>.</li>
+        </ol>
+        <p>Importing a backup replaces everything currently in Stash on that device.</p>
+      </details>
+      <details>
+        <summary>Does Stash sync between devices?</summary>
+        <p>No. Each device keeps its own data. You can copy it across with a backup file.</p>
+      </details>
+      <details>
+        <summary>Can I import from a spreadsheet?</summary>
+        <p>Yes. In Backup &amp; Restore, tap <strong>Import from CSV</strong>. Only date and ounces (or ml) are required, and <strong>CSV Format</strong> on the same screen explains every column. This adds to your data, and entries already in Stash are skipped.</p>
+      </details>
+      <details>
+        <summary>I deleted the app. Can you recover my data?</summary>
+        <p>I can't, because your data was never sent to me. If you exported a backup file, reinstall Stash and import it. Restoring your device from an iCloud or computer backup may also bring it back.</p>
+      </details>
+    </section>
+
+    <section>
+      <h2>Ask Stash and Siri</h2>
+      <details>
+        <summary>Why isn't Ask Stash available?</summary>
+        <p>By default it uses Apple Intelligence, which needs a supported device with Apple Intelligence turned on in Settings. Otherwise, you can connect another AI service with your own API key: open Ask Stash, then tap the gear for AI Settings. That service may charge you for use.</p>
+      </details>
+      <details>
+        <summary>Is my data private when I use Ask Stash?</summary>
+        <p>With Apple Intelligence, your question is answered on your device. If you connect another service, your questions and a summary of your log are sent to it. The <a href="/stash-privacy">privacy policy</a> lists exactly what's sent.</p>
+      </details>
+      <details>
+        <summary>An answer looks wrong</summary>
+        <p>AI can make mistakes. Check the Storage and History tabs before relying on an answer, especially about whether milk is still safe to use.</p>
+      </details>
+      <details>
+        <summary>What can I ask Siri?</summary>
+        <p>Try "How much milk do I have in Stash," "What milk should I use first in Stash," "When did I last pump in Stash," or "How much did I pump today in Stash."</p>
+      </details>
+    </section>
+
+    <section>
+      <h2>Medical questions</h2>
+      <p>Stash is a tracking tool and doesn't give medical advice. For questions about your health, your supply, or feeding your baby, talk to your doctor or a lactation consultant.</p>
+    </section>
+
+    <div class="cta">
+      <h2>Still stuck?</h2>
+      <p>Tell me what happened, what you expected, and your device and iOS version. A screenshot helps too, but it may show what you've logged.</p>
+      <a class="pill solid" href="mailto:ecobler11@gmail.com?subject=Stash%20support">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <rect x="3" y="5" width="18" height="14" rx="2.5"/>
+        <path d="M3.5 7.5 12 13.5l8.5-6"/>
+      </svg>
+        Email support
+      </a>
+    </div>
+  </article>
+</main>
+</body>
+</html>

@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Stash Privacy Policy · Eli Cobler</title>
+<meta name="description" content="How Stash, the breast milk tracker, handles your data: it stays on your device unless you choose to share it.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Stash Privacy Policy">
+<meta property="og:description" content="How Stash, the breast milk tracker, handles your data: it stays on your device unless you choose to share it.">
+<link rel="icon" type="image/png" href="stash-icon.png">
+<link rel="apple-touch-icon" href="stash-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #EEF0F4;
+    --ink: #101216;
+    --muted: #5B6472;
+    --hl: rgba(16, 18, 22, 0.08);
+    --hover: rgba(16, 18, 22, 0.08);
+    --glass-bg: rgba(255, 255, 255, 0.38);
+    --glass-border: rgba(255, 255, 255, 0.55);
+    --glass-shadow: rgba(30, 40, 60, 0.16);
+    --glow-a: #C9B6FF;
+    --glow-b: #AFE0F0;
+    --glow-c: #FFD3C2;
+    --font: "Manrope", "Helvetica Neue", Arial, sans-serif;
+    box-sizing: border-box;
+    padding-top: env(safe-area-inset-top, 0px);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #101114;
+      --ink: #F1F2F4;
+      --muted: #9AA1AC;
+      --hl: rgba(241, 242, 244, 0.1);
+      --hover: rgba(241, 242, 244, 0.1);
+      --glass-bg: rgba(255, 255, 255, 0.07);
+      --glass-border: rgba(255, 255, 255, 0.16);
+      --glass-shadow: rgba(0, 0, 0, 0.45);
+      --glow-a: #5B4A99;
+      --glow-b: #2E5A66;
+      --glow-c: #7A4A3C;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #101114;
+    --ink: #F1F2F4;
+    --muted: #9AA1AC;
+    --hl: rgba(241, 242, 244, 0.1);
+    --hover: rgba(241, 242, 244, 0.1);
+    --glass-bg: rgba(255, 255, 255, 0.07);
+    --glass-border: rgba(255, 255, 255, 0.16);
+    --glass-shadow: rgba(0, 0, 0, 0.45);
+    --glow-a: #5B4A99;
+    --glow-b: #2E5A66;
+    --glow-c: #7A4A3C;
+  }
+
+  *, *::before, *::after { box-sizing: inherit; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    min-height: 100vh;
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font);
+    font-weight: 500;
+    line-height: 1.6;
+    position: relative;
+    overflow-x: hidden;
+  }
+
+  .glow {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    overflow: hidden;
+    pointer-events: none;
+  }
+  .glow span {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(60px);
+    opacity: 0.55;
+  }
+  .glow span:nth-child(1) {
+    width: 26rem; height: 26rem;
+    background: var(--glow-a);
+    top: -8rem; left: -6rem;
+  }
+  .glow span:nth-child(2) {
+    width: 22rem; height: 22rem;
+    background: var(--glow-b);
+    bottom: -9rem; right: -5rem;
+  }
+  .glow span:nth-child(3) {
+    width: 18rem; height: 18rem;
+    background: var(--glow-c);
+    top: 45%; left: 60%;
+    transform: translate(-50%, -50%);
+    opacity: 0.35;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) .glow span { opacity: 0.28; }
+    :root:not([data-theme="light"]) .glow span:nth-child(3) { opacity: 0.18; }
+  }
+  :root[data-theme="dark"] .glow span { opacity: 0.28; }
+  :root[data-theme="dark"] .glow span:nth-child(3) { opacity: 0.18; }
+
+  main { width: 100%; max-width: 50rem; margin: 0 auto; padding: 2rem 1.25rem 3rem; position: relative; z-index: 1; }
+
+  .card {
+    padding: clamp(1.75rem, 5vw, 3.25rem) clamp(1.5rem, 6vw, 3.75rem);
+    border-radius: 2rem;
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    box-shadow:
+      0 1px 0 0 rgba(255, 255, 255, 0.5) inset,
+      0 8px 32px var(--glass-shadow);
+    backdrop-filter: blur(22px) saturate(160%);
+    -webkit-backdrop-filter: blur(22px) saturate(160%);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) .card {
+      box-shadow: 0 1px 0 0 rgba(255, 255, 255, 0.06) inset, 0 8px 32px var(--glass-shadow);
+    }
+  }
+  :root[data-theme="dark"] .card {
+    box-shadow: 0 1px 0 0 rgba(255, 255, 255, 0.06) inset, 0 8px 32px var(--glass-shadow);
+  }
+
+  .topbar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.25rem; }
+
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.6rem 1.1rem;
+    border-radius: 999px;
+    color: var(--ink);
+    text-decoration: none;
+    font-size: 0.95rem;
+    -webkit-backdrop-filter: blur(0px);
+    backdrop-filter: blur(0px);
+    transition: background-color 0.2s ease, backdrop-filter 0.2s ease;
+  }
+  .pill:hover {
+    background: var(--hover);
+    backdrop-filter: blur(12px) saturate(160%);
+    -webkit-backdrop-filter: blur(12px) saturate(160%);
+  }
+  .pill.solid { border: 1px solid var(--glass-border); background: var(--glass-bg); }
+  .pill.solid:hover { background: var(--hover); }
+  .pill svg { width: 1.2rem; height: 1.2rem; display: block; flex: none; }
+
+  header { text-align: center; }
+  h1 {
+    font-weight: 300;
+    font-size: clamp(2.5rem, 8vw, 4.25rem);
+    line-height: 1;
+    letter-spacing: -0.045em;
+    margin: 0 0 1rem;
+  }
+  .summary { max-width: 36rem; margin: 0 auto; color: var(--muted); }
+
+  .badges { list-style: none; margin: 1.5rem 0 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.5rem; }
+  .badges li {
+    padding: 0.35rem 0.85rem;
+    border-radius: 999px;
+    background: var(--hl);
+    font-size: 0.9rem;
+  }
+
+  .rule { width: 3rem; height: 2px; background: var(--ink); margin: 2.25rem auto; }
+
+  section + section { margin-top: 2.5rem; }
+  h2 {
+    font-weight: 500;
+    font-size: 0.8rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin: 0 0 1.25rem;
+  }
+  h3 { font-weight: 500; font-size: 1.1rem; margin: 0 0 0.25rem; letter-spacing: -0.01em; }
+  p { margin: 0; font-weight: 300; }
+
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: 1.75rem 2rem; }
+
+  .steps { list-style: none; margin: 0; padding: 0; counter-reset: step; }
+  .steps li { counter-increment: step; position: relative; padding-left: 2.75rem; }
+  .steps li + li { margin-top: 1.5rem; }
+  .steps li::before {
+    content: counter(step);
+    position: absolute;
+    left: 0; top: 0;
+    width: 1.9rem; height: 1.9rem;
+    border-radius: 50%;
+    background: var(--hl);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.9rem;
+  }
+
+  .intro { color: var(--muted); margin-bottom: 1.5rem; }
+  .grid + .why { margin-top: 1.5rem; }
+
+  .why { margin: 0; padding-left: 1.2rem; font-weight: 300; }
+  .why li + li { margin-top: 0.5rem; }
+
+  details { border-top: 1px solid var(--hl); padding: 0.9rem 0; }
+  details:last-child { border-bottom: 1px solid var(--hl); }
+  summary { cursor: pointer; font-weight: 500; }
+  details p { margin-top: 0.6rem; color: var(--muted); }
+
+  .cta { text-align: center; margin-top: 3rem; }
+  .cta h2 { margin-bottom: 0.5rem; }
+  .cta p { color: var(--muted); margin-bottom: 1.5rem; }
+
+  :focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+
+  @media (prefers-reduced-motion: reduce) { .pill { transition: none; } }
+
+  /* Stash pages */
+  .app-icon { width: 5.5rem; height: 5.5rem; border-radius: 22.5%; display: block; margin: 0 auto 1.5rem; box-shadow: 0 6px 20px var(--glass-shadow); }
+  h1 { font-size: clamp(2.25rem, 7vw, 3.5rem); }
+  .updated { color: var(--muted); font-size: 0.9rem; margin-top: 1rem; }
+  section p + p, section p + ul, section ul + p, section p + h3, section ul + h3 { margin-top: 1rem; }
+  section ul { margin: 0; padding-left: 1.2rem; font-weight: 300; }
+  section li + li { margin-top: 0.5rem; }
+  strong { font-weight: 500; }
+  article a:not(.pill) { color: inherit; text-underline-offset: 0.2em; }
+  .short { background: var(--hl); border-radius: 1.25rem; padding: 1.25rem 1.5rem; }
+  .short h2 { margin-bottom: 0.75rem; }
+  details ul, details ol { margin: 0.6rem 0 0; padding-left: 1.2rem; color: var(--muted); font-weight: 300; }
+  details p + p { margin-top: 0.6rem; }
+</style>
+</head>
+<body>
+<div class="glow" aria-hidden="true"><span></span><span></span><span></span></div>
+<main>
+  <div class="topbar">
+    <a class="pill" href="/">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M15 5l-7 7 7 7"/>
+      </svg>
+      Home
+    </a>
+    <a class="pill solid" href="/stash-support">Support</a>
+  </div>
+
+  <article class="card">
+    <header>
+      <img class="app-icon" src="stash-icon.png" alt="" width="88" height="88">
+      <h1>Privacy Policy</h1>
+      <p class="summary">How the Stash app handles your information.</p>
+      <p class="updated">Effective December 30, 2026</p>
+    </header>
+
+    <div class="rule"></div>
+
+    <section class="short">
+      <h2>The short version</h2>
+      <ul>
+        <li>What you log in Stash is stored on your device. I don't have a server that receives it, and I can't see it.</li>
+        <li>There are no accounts, ads, analytics, or tracking.</li>
+        <li>Your milk data goes to another company only if you connect an outside AI service to Ask Stash and allow it. This is off unless you set it up.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Who this covers</h2>
+      <p>Stash is made by Eli Cobler ("I" or "me" on this page). This policy covers the Stash app, including its widgets, Live Activities, and Siri shortcuts, and these Stash web pages.</p>
+    </section>
+
+    <section>
+      <h2>What Stash stores on your device</h2>
+      <ul>
+        <li><strong>Pumping sessions:</strong> date, amount, left and right amounts, duration, and notes.</li>
+        <li><strong>Stored and used milk:</strong> where milk is kept, when it was stored, how much is left, what was fed or discarded, and notes.</li>
+        <li><strong>Settings:</strong> your theme, reminders, storage limits, timer, and planner numbers, such as how much your baby drinks per day and your feeding goal.</li>
+        <li><strong>AI settings, if you add them:</strong> your chosen service and model, and your API key. The key is kept in the device's Keychain.</li>
+      </ul>
+      <p>Stash doesn't ask for your name, your baby's name, your email, your location, your contacts, or your photos, and it doesn't read or write Apple Health data.</p>
+      <p>Reminders are scheduled on your device. Widgets, notifications, and Live Activities can show milk amounts and times on your Home Screen or Lock Screen, where people near your device may see them. You can turn off reminders and milk countdowns in Stash, and notifications and Live Activities in your device's Settings.</p>
+    </section>
+
+    <section>
+      <h2>Ask Stash and AI services</h2>
+      <h3>Apple Intelligence (the default)</h3>
+      <p>Questions are answered by Apple's model on your device. Stash doesn't send your question or your data anywhere.</p>
+      <h3>An outside AI service (optional)</h3>
+      <p>In AI Settings you can choose ChatGPT (OpenAI), Claude (Anthropic), Gemini (Google), Mistral, DeepSeek, OpenRouter, or another compatible service, using your own API key. Stash asks for your permission before sending anything to it. If you allow it, each question you ask is sent from your device directly to that service, along with:</p>
+      <ul>
+        <li>recent messages from the same chat;</li>
+        <li>a summary of your log: amounts pumped, fed, and discarded, left and right totals, dates and times, where milk is stored, and when it expires;</li>
+        <li>daily totals for up to the last 90 days, and all-time totals;</li>
+        <li>your baby's daily intake and your feeding goal from the Planner; and</li>
+        <li>your API key, so the service can recognize your account.</li>
+      </ul>
+      <p>The notes on your entries aren't sent. Anything you type into the chat is. This also applies when you ask an open-ended Ask Stash question through Siri or Shortcuts.</p>
+      <p>The service handles what it receives under its own terms and privacy policy, which may allow it to keep the data or use it for other purposes. It may process the data in another country. OpenRouter also passes requests on to other AI companies. Please read the service's policy before connecting it. Its requests don't pass through me, and I don't receive a copy.</p>
+      <p>To stop, turn off Allow Sending Data in AI Settings, or switch back to Apple Intelligence. To remove a saved key, select that service and clear the API Key field.</p>
+      <p>Stash doesn't save chats. They're gone once you start a new chat or the app closes.</p>
+    </section>
+
+    <section>
+      <h2>Apple's services</h2>
+      <p>Some features rely on Apple, whose <a href="https://www.apple.com/legal/privacy/">privacy policy</a> applies:</p>
+      <ul>
+        <li><strong>Device backups.</strong> If you back up your device with iCloud or a computer, the backup can include your Stash data.</li>
+        <li><strong>Siri and Shortcuts.</strong> Apple processes requests you make through Siri.</li>
+        <li><strong>App Store and crash reports.</strong> Apple gives developers download statistics. If you've chosen to share analytics with app developers in your device's settings, Apple may also give me crash and usage reports. They don't include what you've logged.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Files you export</h2>
+      <p>Backup &amp; Restore saves your entries, including notes, to a file in a place you choose. The file isn't encrypted by Stash, so keep it somewhere you trust. If you save it to a cloud service, that service's privacy policy applies. API keys aren't included in the file.</p>
+    </section>
+
+    <section>
+      <h2>When you contact me or visit this site</h2>
+      <p>If you email me, I receive your address and whatever you include. I use it only to reply and to fix problems, and I'll delete it if you ask. Please don't send a backup file unless you're comfortable sharing what's in it.</p>
+      <p>These web pages don't use analytics or advertising. The site is delivered through Cloudflare and loads a font from Google, so those companies receive technical details such as your IP address when you visit.</p>
+    </section>
+
+    <section>
+      <h2>Selling and sharing</h2>
+      <p>I don't sell your information, share it for advertising, or give it to data brokers.</p>
+    </section>
+
+    <section>
+      <h2>Keeping and deleting your data</h2>
+      <p>Your data stays on your device until you remove it. You're in control of it:</p>
+      <ul>
+        <li><strong>See or change it:</strong> tap an entry in History.</li>
+        <li><strong>Get a copy:</strong> use Export Data in Backup &amp; Restore.</li>
+        <li><strong>Delete one entry:</strong> swipe left on it in History.</li>
+        <li><strong>Delete everything:</strong> delete Stash from your iPhone or iPad. If you saved an API key, clear it in AI Settings first, because the system can keep Keychain items after an app is deleted.</li>
+      </ul>
+      <p>Deleting the app doesn't delete files you exported, older device backups, or anything already sent to an AI service. Remove those where they're kept, or ask that service. Because I don't hold your Stash data, I can't look it up, recover it, or delete it for you.</p>
+    </section>
+
+    <section>
+      <h2>Children</h2>
+      <p>Stash is for parents and caregivers and isn't directed to children. I don't knowingly collect information from children.</p>
+    </section>
+
+    <section>
+      <h2>Changes</h2>
+      <p>If the app's handling of data changes, I'll update this page and the date at the top before or when the change is released.</p>
+    </section>
+
+    <div class="cta">
+      <h2>Questions</h2>
+      <p>Ask me anything about privacy in Stash.</p>
+      <a class="pill solid" href="mailto:ecobler11@gmail.com?subject=Stash%20privacy">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <rect x="3" y="5" width="18" height="14" rx="2.5"/>
+        <path d="M3.5 7.5 12 13.5l8.5-6"/>
+      </svg>
+        ecobler11@gmail.com
+      </a>
+    </div>
+  </article>
+</main>
+</body>
+</html>
