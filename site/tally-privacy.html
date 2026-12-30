@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tally Privacy Policy · Eli Cobler</title>
+<meta name="description" content="How Tally, a checkbook app for iPhone, iPad, and Mac, handles your information.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Tally Privacy Policy · Eli Cobler">
+<meta property="og:description" content="How Tally, a checkbook app for iPhone, iPad, and Mac, handles your information.">
+<link rel="icon" type="image/png" href="tally-icon.png">
+<link rel="apple-touch-icon" href="tally-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #EEF0F4;
+    --ink: #101216;
+    --muted: #5B6472;
+    --hl: rgba(16, 18, 22, 0.08);
+    --hover: rgba(16, 18, 22, 0.08);
+    --glass-bg: rgba(255, 255, 255, 0.38);
+    --glass-border: rgba(255, 255, 255, 0.55);
+    --glass-shadow: rgba(30, 40, 60, 0.16);
+    --glow-a: #C9B6FF;
+    --glow-b: #AFE0F0;
+    --glow-c: #FFD3C2;
+    --font: "Manrope", "Helvetica Neue", Arial, sans-serif;
+    box-sizing: border-box;
+    padding-top: env(safe-area-inset-top, 0px);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #101114;
+      --ink: #F1F2F4;
+      --muted: #9AA1AC;
+      --hl: rgba(241, 242, 244, 0.1);
+      --hover: rgba(241, 242, 244, 0.1);
+      --glass-bg: rgba(255, 255, 255, 0.07);
+      --glass-border: rgba(255, 255, 255, 0.16);
+      --glass-shadow: rgba(0, 0, 0, 0.45);
+      --glow-a: #5B4A99;
+      --glow-b: #2E5A66;
+      --glow-c: #7A4A3C;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #101114;
+    --ink: #F1F2F4;
+    --muted: #9AA1AC;
+    --hl: rgba(241, 242, 244, 0.1);
+    --hover: rgba(241, 242, 244, 0.1);
+    --glass-bg: rgba(255, 255, 255, 0.07);
+    --glass-border: rgba(255, 255, 255, 0.16);
+    --glass-shadow: rgba(0, 0, 0, 0.45);
+    --glow-a: #5B4A99;
+    --glow-b: #2E5A66;
+    --glow-c: #7A4A3C;
+  }
+
+  *, *::before, *::after { box-sizing: inherit; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    min-height: 100vh;
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font);
+    font-weight: 500;
+    line-height: 1.6;
+    position: relative;
+    overflow-x: hidden;
+  }
+
+  .glow {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    overflow: hidden;
+    pointer-events: none;
+  }
+  .glow span {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(60px);
+    opacity: 0.55;
+  }
+  .glow span:nth-child(1) {
+    width: 26rem; height: 26rem;
+    background: var(--glow-a);
+    top: -8rem; left: -6rem;
+  }
+  .glow span:nth-child(2) {
+    width: 22rem; height: 22rem;
+    background: var(--glow-b);
+    bottom: -9rem; right: -5rem;
+  }
+  .glow span:nth-child(3) {
+    width: 18rem; height: 18rem;
+    background: var(--glow-c);
+    top: 45%; left: 60%;
+    transform: translate(-50%, -50%);
+    opacity: 0.35;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) .glow span { opacity: 0.28; }
+    :root:not([data-theme="light"]) .glow span:nth-child(3) { opacity: 0.18; }
+  }
+  :root[data-theme="dark"] .glow span { opacity: 0.28; }
+  :root[data-theme="dark"] .glow span:nth-child(3) { opacity: 0.18; }
+
+  main { width: 100%; max-width: 50rem; margin: 0 auto; padding: 2rem 1.25rem 3rem; position: relative; z-index: 1; }
+
+  .card {
+    padding: clamp(1.75rem, 5vw, 3.25rem) clamp(1.5rem, 6vw, 3.75rem);
+    border-radius: 2rem;
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    box-shadow:
+      0 1px 0 0 rgba(255, 255, 255, 0.5) inset,
+      0 8px 32px var(--glass-shadow);
+    backdrop-filter: blur(22px) saturate(160%);
+    -webkit-backdrop-filter: blur(22px) saturate(160%);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) .card {
+      box-shadow: 0 1px 0 0 rgba(255, 255, 255, 0.06) inset, 0 8px 32px var(--glass-shadow);
+    }
+  }
+  :root[data-theme="dark"] .card {
+    box-shadow: 0 1px 0 0 rgba(255, 255, 255, 0.06) inset, 0 8px 32px var(--glass-shadow);
+  }
+
+  .topbar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.25rem; }
+
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.6rem 1.1rem;
+    border-radius: 999px;
+    color: var(--ink);
+    text-decoration: none;
+    font-size: 0.95rem;
+    -webkit-backdrop-filter: blur(0px);
+    backdrop-filter: blur(0px);
+    transition: background-color 0.2s ease, backdrop-filter 0.2s ease;
+  }
+  .pill:hover {
+    background: var(--hover);
+    backdrop-filter: blur(12px) saturate(160%);
+    -webkit-backdrop-filter: blur(12px) saturate(160%);
+  }
+  .pill.solid { border: 1px solid var(--glass-border); background: var(--glass-bg); }
+  .pill.solid:hover { background: var(--hover); }
+  .pill svg { width: 1.2rem; height: 1.2rem; display: block; flex: none; }
+
+  header { text-align: center; }
+  h1 {
+    font-weight: 300;
+    font-size: clamp(2.5rem, 8vw, 4.25rem);
+    line-height: 1;
+    letter-spacing: -0.045em;
+    margin: 0 0 1rem;
+  }
+  .summary { max-width: 36rem; margin: 0 auto; color: var(--muted); }
+
+  .rule { width: 3rem; height: 2px; background: var(--ink); margin: 2.25rem auto; }
+
+  section + section { margin-top: 2.5rem; }
+  h2 {
+    font-weight: 500;
+    font-size: 0.8rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin: 0 0 1.25rem;
+  }
+  h3 { font-weight: 500; font-size: 1.1rem; margin: 0 0 0.25rem; letter-spacing: -0.01em; }
+  p { margin: 0; font-weight: 300; }
+
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: 1.75rem 2rem; }
+
+  .intro { color: var(--muted); margin-bottom: 1.5rem; }
+
+  .why { margin: 0; padding-left: 1.2rem; font-weight: 300; }
+  .why li + li { margin-top: 0.5rem; }
+
+  details { border-top: 1px solid var(--hl); padding: 0.9rem 0; }
+  details:last-child { border-bottom: 1px solid var(--hl); }
+  summary { cursor: pointer; font-weight: 500; }
+  details p { margin-top: 0.6rem; color: var(--muted); }
+
+  .cta { text-align: center; margin-top: 3rem; }
+  .cta h2 { margin-bottom: 0.5rem; }
+  .cta p { color: var(--muted); margin-bottom: 1.5rem; }
+
+  /* Tally pages */
+  .app-icon { display: block; width: 5.5rem; height: 5.5rem; margin: 0 auto 1.25rem; }
+  .updated { margin-top: 0.75rem; color: var(--muted); font-size: 0.9rem; }
+  .card p a, .card li a { color: inherit; text-underline-offset: 0.2em; }
+  .card strong { font-weight: 500; }
+  section > p + p, section > p + ul.why, section > ul + p { margin-top: 1rem; }
+  section > h3:not(:first-of-type) { margin-top: 1.75rem; }
+  h2 { scroll-margin-top: 1.5rem; }
+  details p + p { margin-top: 0.6rem; }
+  details ol, details ul { margin: 0.6rem 0 0; padding-left: 1.2rem; font-weight: 300; color: var(--muted); }
+  details li + li { margin-top: 0.3rem; }
+  .group + .group { margin-top: 2rem; }
+  .group h3 { margin-bottom: 0.75rem; }
+  @media (max-width: 26rem) { h1 { font-size: 2.15rem; } }
+
+  :focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+
+  @media (prefers-reduced-motion: reduce) { .pill { transition: none; } }
+</style>
+</head>
+<body>
+<div class="glow" aria-hidden="true"><span></span><span></span><span></span></div>
+<main>
+  <div class="topbar">
+    <a class="pill" href="/">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M15 5l-7 7 7 7"/>
+      </svg>
+      Home
+    </a>
+    <a class="pill solid" href="/tally-support">Tally support</a>
+  </div>
+
+  <article class="card">
+    <header>
+      <img class="app-icon" src="tally-icon.png" alt="" width="256" height="256">
+      <h1>Privacy Policy</h1>
+      <p class="summary">Tally is a checkbook app for iPhone, iPad, and Mac. Your checkbook stays on your device unless you choose to send something elsewhere.</p>
+      <p class="updated">Effective <time datetime="2026-12-30">December 30, 2026</time></p>
+    </header>
+
+    <div class="rule"></div>
+
+    <section>
+      <h2>The short version</h2>
+      <ul class="why">
+        <li>Your accounts, entries, and receipts are stored on your device. I don't have a server that receives them, and I can't see them.</li>
+        <li>Tally has no sign-up, ads, analytics, or tracking, and I don't sell data.</li>
+        <li>Tally never connects to your bank account or asks for your bank login.</li>
+        <li>Information leaves your device only through features you choose to use, such as looking up a bank's logo or asking a question with an AI provider you set up yourself.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>What Tally stores on your device</h2>
+      <ul class="why">
+        <li><strong>Your checkbook:</strong> accounts, balances, entries, payees, memos, categories, recurring entries, and any receipts or logos you add.</li>
+        <li><strong>Your settings:</strong> your theme, alerts, report options, and similar preferences.</li>
+        <li><strong>Your app passcode:</strong> kept in the device's Keychain as a salted hash, not as the passcode itself. It isn't synced.</li>
+        <li><strong>API keys and access tokens,</strong> if you add them: kept in the device's Keychain and not synced.</li>
+        <li><strong>A summary for widgets:</strong> account names, balances, and recent entries, shared only between Tally and its widgets. If you turn off <strong>Show Balances in Widgets</strong>, balances and recent entries are left out.</li>
+      </ul>
+      <p>If you back up your device with iCloud or a computer, Tally's data may be part of that backup. Apple or you control those backups; I have no access to them.</p>
+    </section>
+
+    <section>
+      <h2>When information leaves your device</h2>
+
+      <h3>Ask Tally</h3>
+      <p>By default, Ask Tally uses Apple Intelligence on your device, and your questions and data stay there.</p>
+      <p>You can instead choose an outside AI provider and enter your own API key. Tally asks for your permission before your first question to each provider. If you agree, it sends the following directly from your device to that provider:</p>
+      <ul class="why">
+        <li>your API key, which identifies your account with the provider</li>
+        <li>your questions, and the earlier messages in that conversation</li>
+        <li>your account names and category names, today's date, and your currency</li>
+        <li>the results of the lookups needed to answer, which can include balances, totals, payees, dates, amounts, categories, and upcoming bills</li>
+      </ul>
+      <p>Your full register, memos, and receipts aren't sent as part of a lookup. Tally also contacts the provider to check your key and to list the models it can use. None of this passes through me.</p>
+      <p>The provider handles what it receives under its own terms and your agreement with it:</p>
+      <ul class="why">
+        <li>Claude: <a href="https://www.anthropic.com/legal/privacy">Anthropic</a></li>
+        <li>ChatGPT: <a href="https://openai.com/policies/privacy-policy/">OpenAI</a></li>
+        <li>Gemini: <a href="https://policies.google.com/privacy">Google</a> and the <a href="https://ai.google.dev/gemini-api/terms">Gemini API terms</a></li>
+        <li>Grok: <a href="https://x.ai/legal/privacy-policy">xAI</a></li>
+        <li>Mistral: <a href="https://legal.mistral.ai/terms/privacy-policy">Mistral AI</a></li>
+      </ul>
+      <p><strong>If you use Gemini's free tier:</strong> Google's terms say it may use what you send to improve its products, that human reviewers may read it, and that you shouldn't submit sensitive or personal information. Consider a paid key or a different option for questions about your money.</p>
+      <p>To stop sharing, choose Apple Intelligence under <strong>Settings → Ask Tally</strong>. To delete a saved key and withdraw your permission, choose <strong>Remove API Key</strong> while that provider is selected. For information a provider already has, contact the provider.</p>
+
+      <h3>Claude Code on the Mac</h3>
+      <p>This is off unless you turn it on. When it's on, apps on the same Mac that have your access token can run Tally's read-only lookups while Tally is open and unlocked. Claude Code sends the results to its AI provider, normally Anthropic, under your own account. You can turn it off or reset the token in <strong>Settings → Connect Claude Code</strong>.</p>
+
+      <h3>Bank logos</h3>
+      <p>If you use <strong>Find Logo</strong>, Tally downloads an icon from the website you enter, or from a website guessed from the account's name. Like any website visit, this shows your IP address to that site and to any other server hosting its icon. Your account details aren't sent.</p>
+
+      <h3>Backups, exports, and statements</h3>
+      <p>Backup files, CSV exports, and PDF statements go only where you save or share them. <strong>They aren't encrypted by Tally</strong>, and a backup contains your entire checkbook, including receipts, so keep these files somewhere safe.</p>
+
+      <h3>Siri and Shortcuts</h3>
+      <p>If you log an entry with Siri, Apple processes your request under <a href="https://www.apple.com/legal/privacy/">Apple's privacy policy</a>.</p>
+    </section>
+
+    <section>
+      <h2>Permissions</h2>
+      <p>Tally asks for these only when you use a feature that needs them, and you can change them in your device's settings:</p>
+      <ul class="why">
+        <li><strong>Camera:</strong> to scan receipts on iPhone and iPad.</li>
+        <li><strong>Face ID, Touch ID, or Optic ID:</strong> to unlock Tally. Your device does the check; Tally only learns whether it succeeded and never receives your face or fingerprint data.</li>
+        <li><strong>Notifications:</strong> for low-balance alerts, which are created on your device. You can hide the amounts in them.</li>
+      </ul>
+      <p>When you choose a photo, Tally receives only the pictures you pick, not your whole library.</p>
+    </section>
+
+    <section>
+      <h2>What I receive</h2>
+      <ul class="why">
+        <li><strong>Support emails:</strong> if you write to me, I get your email address and whatever you include. I use it to reply and to fix problems, and I'll delete it if you ask.</li>
+        <li><strong>Reports from Apple:</strong> if you download Tally from the App Store, Apple gives me sales and usage figures that don't identify you. If you've chosen to share analytics with app developers in your device's settings, that can include crash reports.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Keeping and deleting your data</h2>
+      <p>Your data stays on your device until you delete it. You can delete individual entries, receipts, or accounts in Tally at any time.</p>
+      <p>To remove everything on iPhone or iPad, first remove any saved API keys and turn off <strong>Require Passcode</strong> in Tally's Settings, then delete the app. That order matters because Keychain items can remain on a device after an app is deleted. On a Mac, moving the app to the Trash can leave its data behind; <a href="/tally-support#delete">the support page explains how to remove it</a>.</p>
+      <p>Backups and exports you've saved elsewhere have to be deleted separately. Because I don't hold your checkbook data, I can't look it up, recover it, or delete it for you.</p>
+    </section>
+
+    <section>
+      <h2>Children</h2>
+      <p>Tally isn't directed at children under 13, and I don't knowingly collect personal information from them.</p>
+    </section>
+
+    <section>
+      <h2>This website</h2>
+      <p>These pages have no ads or analytics code. The site is delivered through <a href="https://www.cloudflare.com/privacypolicy/">Cloudflare</a> and loads a font from <a href="https://policies.google.com/privacy">Google Fonts</a>, so both receive standard request information such as your IP address and browser type.</p>
+    </section>
+
+    <section>
+      <h2>Changes</h2>
+      <p>If this policy changes, I'll post the new version here and update the date at the top. If Tally starts handling your data in a new way, this page will say so.</p>
+    </section>
+
+    <div class="cta">
+      <h2>Questions</h2>
+      <p>Tally is made by Eli Cobler. Email me with any privacy question or request.</p>
+      <a class="pill solid" href="mailto:ecobler11@gmail.com?subject=Tally%20privacy">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <rect x="3" y="5" width="18" height="14" rx="2.5"/>
+        <path d="M3.5 7.5 12 13.5l8.5-6"/>
+      </svg>
+        ecobler11@gmail.com
+      </a>
+    </div>
+  </article>
+</main>
+</body>
+</html>
