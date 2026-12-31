@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Wrong number (404) · Eli Cobler</title>
+<meta name="robots" content="noindex">
+<!-- Served at whatever URL was missing, so every path here must start with "/" -->
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #EEF0F4;
+    --ink: #101216;
+    --muted: #5B6472;
+    --hl: rgba(16, 18, 22, 0.08);
+    --key: rgba(255, 255, 255, 0.5);
+    --glass-bg: rgba(255, 255, 255, 0.38);
+    --glass-border: rgba(255, 255, 255, 0.55);
+    --glass-shadow: rgba(30, 40, 60, 0.16);
+    --glass-shine: rgba(255, 255, 255, 0.5);
+    --glow-a: #C9B6FF;
+    --glow-b: #AFE0F0;
+    --glow-c: #FFD3C2;
+    --glow-opacity: 0.55;
+    --font: "Manrope", "Helvetica Neue", Arial, sans-serif;
+    box-sizing: border-box;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #101114;
+      --ink: #F1F2F4;
+      --muted: #9AA1AC;
+      --hl: rgba(241, 242, 244, 0.1);
+      --key: rgba(255, 255, 255, 0.07);
+      --glass-bg: rgba(255, 255, 255, 0.07);
+      --glass-border: rgba(255, 255, 255, 0.16);
+      --glass-shadow: rgba(0, 0, 0, 0.45);
+      --glass-shine: rgba(255, 255, 255, 0.06);
+      --glow-a: #5B4A99;
+      --glow-b: #2E5A66;
+      --glow-c: #7A4A3C;
+      --glow-opacity: 0.28;
+    }
+  }
+
+  *, *::before, *::after { box-sizing: inherit; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    min-height: 100vh;
+    min-height: 100dvh;
+    margin: 0;
+    padding: env(safe-area-inset-top, 0px) 0 env(safe-area-inset-bottom, 0px);
+    display: flex;
+    align-items: center;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font);
+    font-weight: 500;
+    line-height: 1.5;
+    overflow-x: hidden;
+  }
+
+  .glow { position: fixed; inset: 0; overflow: hidden; pointer-events: none; }
+  .glow span { position: absolute; border-radius: 50%; filter: blur(60px); opacity: var(--glow-opacity); }
+  .glow span:nth-child(1) { width: 26rem; height: 26rem; background: var(--glow-a); top: -8rem; left: -6rem; }
+  .glow span:nth-child(2) { width: 22rem; height: 22rem; background: var(--glow-b); bottom: -9rem; right: -5rem; }
+  .glow span:nth-child(3) {
+    width: 18rem; height: 18rem; background: var(--glow-c);
+    top: 45%; left: 60%; transform: translate(-50%, -50%);
+    opacity: calc(var(--glow-opacity) * 0.64);
+  }
+
+  main { width: 100%; max-width: 58rem; margin: 0 auto; padding: 1.5rem 1rem; position: relative; }
+
+  .card {
+    display: grid;
+    gap: 2rem;
+    justify-items: center;
+    padding: clamp(1.75rem, 5vw, 3.5rem) clamp(1.25rem, 5vw, 3.5rem);
+    border-radius: 2rem;
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    box-shadow: 0 1px 0 0 var(--glass-shine) inset, 0 8px 32px var(--glass-shadow);
+    backdrop-filter: blur(22px) saturate(160%);
+    -webkit-backdrop-filter: blur(22px) saturate(160%);
+    text-align: center;
+  }
+  .card > div { width: 100%; min-width: 0; }
+
+  .big {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 300;
+    font-size: clamp(5.5rem, 24vw, 9rem);
+    line-height: 1;
+    letter-spacing: -0.045em;
+  }
+  .big img { width: 0.95em; height: 0.95em; display: block; transform-origin: 50% 85%; }
+  .big img.no { animation: no 0.7s ease-in-out; }
+  .big img.yes { animation: yes 0.6s ease-in-out; }
+  @keyframes no {
+    20% { transform: translateX(-7%) rotate(-7deg); }
+    40% { transform: translateX(7%) rotate(7deg); }
+    60% { transform: translateX(-5%) rotate(-5deg); }
+    80% { transform: translateX(5%) rotate(5deg); }
+  }
+  @keyframes yes {
+    25%, 75% { transform: translateY(7%); }
+    50% { transform: translateY(-3%); }
+  }
+
+  h1 { font-weight: 300; font-size: clamp(1.5rem, 5vw, 2rem); line-height: 1.2; letter-spacing: -0.025em; margin: 1rem 0 0; text-wrap: balance; }
+  .lead { color: var(--muted); margin: 0.75rem 0 0; }
+
+  .directory { list-style: none; margin: 1.5rem 0 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; }
+  .directory a {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    padding: 0.5rem 0.6rem;
+    border-radius: 999px;
+    color: var(--ink);
+    text-decoration: none;
+    text-align: left;
+    line-height: 1.2;
+    transition: background-color 0.2s ease;
+  }
+  .directory a:hover { background: var(--hl); }
+  .directory b {
+    flex: none;
+    width: 2rem; height: 2rem;
+    display: grid; place-items: center;
+    border-radius: 50%;
+    background: var(--hl);
+    font-weight: 500;
+  }
+
+  .phone { max-width: 17rem; }
+  .screen {
+    min-height: 5.25rem;
+    padding: 0.75rem 1rem;
+    border-radius: 1.25rem;
+    background: var(--hl);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  #number { font-weight: 300; font-size: 1.6rem; line-height: 1.3; letter-spacing: 0.04em; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  #number.path { font-size: 1.05rem; letter-spacing: 0; }
+  #status { color: var(--muted); font-size: 0.9rem; line-height: 1.35; }
+
+  .keys { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.75rem; justify-items: center; margin-top: 1.25rem; }
+  .keys button {
+    width: 4.25rem; height: 4.25rem;
+    border-radius: 50%;
+    border: 1px solid var(--glass-border);
+    background: var(--key);
+    color: var(--ink);
+    font: 300 1.6rem/1 var(--font);
+    padding: 0;
+    cursor: pointer;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+    transition: background-color 0.15s ease, transform 0.1s ease;
+  }
+  .keys small { display: block; min-height: 0.7rem; margin-top: 0.2rem; font-size: 0.6rem; font-weight: 500; letter-spacing: 0.12em; color: var(--muted); }
+  .keys button:hover { background: var(--hl); }
+  .keys button:active, .keys button.down { background: var(--hl); transform: scale(0.93); }
+  :focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+
+  @media (min-width: 48rem) {
+    .card { grid-template-columns: 1fr 17rem; align-items: center; gap: 3.5rem; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .big img.no, .big img.yes { animation: none; }
+    .keys button, .directory a { transition: none; }
+  }
+</style>
+</head>
+<body>
+<div class="glow" aria-hidden="true"><span></span><span></span><span></span></div>
+<main>
+  <div class="card">
+    <div>
+      <div class="big" aria-hidden="true">4<img id="head" src="/apple-touch-icon.png" alt="" width="180" height="180">4</div>
+      <h1>The page you have dialed is not in service.</h1>
+      <p class="lead">Please check the address and try again, or pick an extension.</p>
+      <ul class="directory">
+        <li><a href="/" data-ext="1"><b>1</b>Home</a></li>
+        <li><a href="/resume" data-ext="2"><b>2</b>Résumé</a></li>
+        <li><a href="/services" data-ext="3"><b>3</b>3CX services</a></li>
+        <li><a href="mailto:ecobler11@gmail.com" data-ext="0"><b>0</b>Email Eli</a></li>
+      </ul>
+    </div>
+
+    <div class="phone" id="phone" hidden>
+      <div class="screen">
+        <div id="number" class="path"></div>
+        <div id="status" role="status">Call failed</div>
+      </div>
+      <div class="keys" id="keys" role="group" aria-label="Dial pad"></div>
+    </div>
+  </div>
+</main>
+<script>
+(function () {
+  var number = document.getElementById('number');
+  var status = document.getElementById('status');
+  var head = document.getElementById('head');
+  var keys = document.getElementById('keys');
+
+  // Numbers that aren't extensions but still get an answer
+  var secrets = {
+    '404': 'You’re already here.',
+    '411': 'Directory assistance: try 1, 2, 3, or 0.',
+    '911': 'This is only a web page. If it’s a real emergency, use a real phone.',
+    '8675309': 'Jenny doesn’t work here.',
+    '323': 'D-A-D. Dad Gang hotline: “Hi Hungry, I’m Eli.”',
+    '42': 'Correct, but still not a page.'
+  };
+  var misses = [
+    'Nobody at that extension.',
+    'Still not in service.',
+    'It rang for a while. Nothing.',
+    'That one goes to a fax machine.',
+    'Your call is important to us. Wrong number, though.'
+  ];
+
+  var pad = [
+    ['1', ''], ['2', 'ABC'], ['3', 'DEF'],
+    ['4', 'GHI'], ['5', 'JKL'], ['6', 'MNO'],
+    ['7', 'PQRS'], ['8', 'TUV'], ['9', 'WXYZ'],
+    ['*', 'CLEAR'], ['0', '+'], ['#', 'CALL']
+  ];
+  // Real touch-tone pairs: one frequency per row plus one per column
+  var rows = [697, 770, 852, 941], cols = [1209, 1336, 1477];
+
+  var dialed = '', timer, miss = 0, audio;
+
+  function tone(freqs, seconds) {
+    try {
+      audio = audio || new (window.AudioContext || window.webkitAudioContext)();
+      if (audio.state === 'suspended') audio.resume();
+      var t = audio.currentTime, gain = audio.createGain();
+      gain.gain.setValueAtTime(0.05, t);
+      gain.gain.setValueAtTime(0.05, t + seconds - 0.02);
+      gain.gain.linearRampToValueAtTime(0, t + seconds);
+      gain.connect(audio.destination);
+      freqs.forEach(function (f) {
+        var osc = audio.createOscillator();
+        osc.frequency.value = f;
+        osc.connect(gain);
+        osc.start(t);
+        osc.stop(t + seconds);
+      });
+    } catch (e) { /* no sound, no problem */ }
+  }
+
+  function move(name) {
+    head.classList.remove('no', 'yes');
+    void head.offsetWidth; // restart the animation
+    head.classList.add(name);
+  }
+
+  function show(text) {
+    number.className = '';
+    number.textContent = text || '\u00a0';
+  }
+
+  function call() {
+    clearTimeout(timer);
+    if (!dialed) return;
+    var link = document.querySelector('[data-ext="' + dialed + '"]');
+    if (link) {
+      status.textContent = 'Connecting you to ' + link.lastChild.textContent + '…';
+      move('yes');
+      tone([440, 480], 0.6);
+      timer = setTimeout(function () { window.location.href = link.href; }, 800);
+    } else if (secrets[dialed]) {
+      status.textContent = secrets[dialed];
+      move('yes');
+    } else {
+      status.textContent = misses[miss++ % misses.length];
+      move('no');
+      tone([480, 620], 0.4);
+    }
+    dialed = '';
+  }
+
+  function press(i) {
+    var key = pad[i][0], btn = keys.children[i];
+    clearTimeout(timer);
+    tone([rows[Math.floor(i / 3)], cols[i % 3]], 0.14);
+    btn.classList.add('down');
+    setTimeout(function () { btn.classList.remove('down'); }, 120);
+
+    if (key === '#') return call();
+    if (key === '*') {
+      dialed = '';
+      show('');
+      status.textContent = 'Dial an extension';
+      return;
+    }
+    if (dialed.length < 11) dialed += key;
+    show(dialed);
+    status.textContent = 'Dialing…';
+    timer = setTimeout(call, 1300);
+  }
+
+  pad.forEach(function (k, i) {
+    var b = document.createElement('button');
+    var s = document.createElement('small');
+    b.type = 'button';
+    b.textContent = k[0];
+    s.textContent = k[1];
+    s.setAttribute('aria-hidden', 'true');
+    b.appendChild(s);
+    if (k[0] === '*') b.setAttribute('aria-label', 'Star, clear');
+    if (k[0] === '#') b.setAttribute('aria-label', 'Pound, call');
+    b.addEventListener('click', function () { press(i); });
+    keys.appendChild(b);
+  });
+
+  document.addEventListener('keydown', function (e) {
+    if (e.ctrlKey || e.metaKey || e.altKey || e.repeat) return;
+    for (var i = 0; i < pad.length; i++) if (pad[i][0] === e.key) return press(i);
+  });
+
+  var path = window.location.pathname;
+  try { path = decodeURIComponent(path); } catch (e) { /* show it as typed */ }
+  number.textContent = path;
+  document.getElementById('phone').hidden = false;
+  setTimeout(function () { move('no'); }, 500);
+})();
+</script>
+</body>
+</html>
