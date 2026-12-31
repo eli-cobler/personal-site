@@ -139,16 +139,31 @@ internal Docker network), so nothing here needs port 80 or 443 open.
 
 ### Updating the site
 
-1. **On your Mac**, from this folder, build and push:
+Commit your changes, then from this folder on your Mac run:
+```
+./deploy.sh
+```
+It builds and pushes the image, replaces the `site` container on the server, and checks that the
+server is running the new version and every page loads. It stops with a message if anything fails.
+
+**One-time setup:** copy `.deploy.env.example` to `.deploy.env` and fill in your server's details
+(git ignores that file). To stop being asked for your SSH key's passphrase, save it in the macOS
+Keychain with `/usr/bin/ssh-add --apple-use-keychain ~/.ssh/your_key`, and add `UseKeychain yes`
+and `AddKeysToAgent yes` under `Host *` in `~/.ssh/config`.
+
+**By hand**, the same steps are:
+
+1. **On your Mac**, build and push:
    ```
    docker buildx build --builder multiplat --platform linux/amd64,linux/arm64 -t wavedalpaca/personal-site:latest --push .
    ```
 2. **On the server**, in `~/personal-site`:
    ```
-   docker compose pull && docker compose up -d
+   sudo docker compose pull site && sudo docker compose up -d site
    ```
-   This also updates cloudflared to its latest image. Only containers whose image changed are
-   restarted. Run `docker image prune` afterwards to delete old images.
+   Pulling only downloads the image; `up -d` is what replaces the running container. To update
+   cloudflared too, leave off `site` in both commands. Run `sudo docker image prune` now and then
+   to delete old images.
 
 If the browser still shows the old version, hard-refresh (Cmd+Shift+R), or purge Cloudflare's
 cache: your domain > Caching > Configuration > Purge Everything.

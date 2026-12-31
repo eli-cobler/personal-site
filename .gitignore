@@ -36,5 +36,6 @@ Temporary Items
 
 ### Random Adds ###
 .env
+.deploy.env
 
 # End of https://www.toptal.com/developers/gitignore/api/macos
